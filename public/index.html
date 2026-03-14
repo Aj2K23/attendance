@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Attendance System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Load face-api.js from CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.min.js"></script>
+    <script defer src="js/main.js"></script>
+</head>
+<body>
+    <!-- Background Particles / Gradient Layer -->
+    <div class="background-animation"></div>
+
+    <nav class="glass-nav">
+        <div class="logo">F.A.S.</div>
+        <ul class="nav-links">
+            <li><a href="#" id="nav-landing" class="active">Home</a></li>
+            <li><a href="#" id="nav-portal">Student Portal</a></li>
+            <li><a href="#" id="nav-dashboard">Teacher Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <!-- Dashboard Password Modal -->
+        <div id="password-modal" class="modal-overlay hidden">
+            <div class="glass-panel modal-content">
+                <h3>Dashboard Access</h3>
+                <p style="color:var(--text-secondary); margin-bottom: 20px; font-size: 0.9rem;">Please enter the password to view attendance records.</p>
+                <div class="input-group">
+                    <input type="password" id="dashboard-password" placeholder="Enter password">
+                </div>
+                <p id="password-error" class="status-msg error" style="display:none; margin-bottom: 10px;">Incorrect Password</p>
+                <div style="display: flex; gap: 10px;">
+                    <button id="btn-submit-password" class="neon-btn small" style="flex:1;">Submit</button>
+                    <button id="btn-cancel-password" class="neon-btn small" style="flex:1; border-color: var(--text-secondary); color: var(--text-secondary);">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. Landing Page -->
+        <section id="landing-page" class="view-section active">
+            <div class="hero">
+                <h1 class="glitch" data-text="Face Attendance System">Face Attendance System</h1>
+                <p class="tagline">Mark Attendance Instantly Using AI Face Recognition</p>
+                <button class="neon-btn" id="btn-get-started">Get Started</button>
+            </div>
+        </section>
+
+        <!-- 2. Student Portal -->
+        <section id="student-portal" class="view-section hidden">
+            <h2 class="section-title">Student Portal</h2>
+            
+            <div class="portal-grid">
+                <!-- Camera Section -->
+                <div class="glass-panel camera-container">
+                    <h3>Live Camera Feed</h3>
+                    <div style="position: relative;" class="video-wrapper">
+                        <video id="videoElement" autoplay muted playsinline></video>
+                        <canvas id="overlayCanvas"></canvas>
+                        <div id="camera-loading" class="loading-overlay">Initializing Camera & AI Models...</div>
+                    </div>
+                </div>
+
+                <!-- Registration / Recognition Section -->
+                <div class="glass-panel form-container">
+                    <h3>Register New Student</h3>
+                    <form id="registration-form">
+                        <div class="input-group">
+                            <label for="studentName">Full Name</label>
+                            <input type="text" id="studentName" required placeholder="Enter name">
+                        </div>
+                        <div class="input-group">
+                            <label for="rollNumber">Roll Number</label>
+                            <input type="text" id="rollNumber" required placeholder="Enter roll number">
+                        </div>
+                        <button type="submit" class="neon-btn" id="btn-register" disabled>Register Face & Save</button>
+                        <p id="reg-status" class="status-msg"></p>
+                    </form>
+
+                    <div class="divider"></div>
+
+                    <h3>Registered Students</h3>
+                    <div class="student-list" id="student-list-container">
+                        <!-- Glass cards inserted dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Teacher Dashboard -->
+        <section id="teacher-dashboard" class="view-section hidden">
+            <h2 class="section-title">Teacher Dashboard</h2>
+            
+            <div class="dashboard-stats glass-panel" style="margin-bottom: 20px;">
+                <div class="stat-box">
+                    <h4>Total Students</h4>
+                    <p id="stat-total">0</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Present Today</h4>
+                    <p id="stat-present">0</p>
+                </div>
+                <button id="btn-export" class="neon-btn small">Download Excel</button>
+            </div>
+
+            <!-- Period Filters -->
+            <div class="glass-panel" style="margin-bottom: 20px;">
+                <h4 style="margin-bottom: 15px; color: var(--text-secondary);">Filter By Period</h4>
+                <div id="period-filters" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="neon-btn small filter-btn active" data-period="all">All</button>
+                    <!-- Period buttons injected by JS based on day -->
+                </div>
+            </div>
+
+            <div class="glass-panel table-container">
+                <table class="neon-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Period</th>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
